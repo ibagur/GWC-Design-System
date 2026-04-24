@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GWC Colour System Guidance</title>
+<style>
+@font-face { font-family: 'Arial Narrow'; src: url('fonts/Arial Narrow.ttf'); font-weight: 400; }
+@font-face { font-family: 'Arial Narrow'; src: url('fonts/Arial Narrow Bold.ttf'); font-weight: 700; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --teal:       #009999;
+  --dark-blue:  #024E6C;
+  --coral:      #E36159;
+  --charcoal:   #383F48;
+  --yellow:     #FFB340;
+  --gray-dark:  #333333;
+  --water:      #28A1D2;
+  --sanitation: #532F87;
+  --hygiene:    #008D48;
+}
+
+body {
+  font-family: 'Arial Narrow', Arial, sans-serif;
+  background: #e8e8e8;
+  color: #333;
+}
+
+/* ── Page shell ─────────────────────────────────────── */
+.page {
+  width: 297mm;
+  min-height: 210mm;
+  background: #fff;
+  position: relative;
+  margin: 12px auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  page-break-after: always;
+}
+
+/* ── Header bar ─────────────────────────────────────── */
+.header {
+  background: var(--teal);
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px 0 16px;
+  flex-shrink: 0;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.header-logo {
+  height: 18px;
+  filter: brightness(0) invert(1);
+}
+.header-title {
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  opacity: .85;
+}
+.header-section {
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+
+/* ── Page number ────────────────────────────────────── */
+.page-num {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  background: var(--teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ── Footer bar ─────────────────────────────────────── */
+.footer {
+  margin-top: auto;
+  height: 28px;
+  border-top: 1px solid #E0ECEC;
+  display: flex;
+  align-items: center;
+  padding: 0 20px 0 40px;
+  flex-shrink: 0;
+}
+.footer-text {
+  font-size: 8px;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+/* ── Content area ───────────────────────────────────── */
+.content {
+  flex: 1;
+  padding: 18px 20px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Section title ──────────────────────────────────── */
+.section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--yellow);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-bottom: 2px;
+}
+.section-sub {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--teal);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin-bottom: 6px;
+}
+.body-text {
+  font-size: 10px;
+  line-height: 1.55;
+  color: #444;
+  max-width: 420px;
+}
+.body-text p { margin-bottom: 6px; }
+.body-text strong { color: #222; }
+
+/* ── Colour swatch ──────────────────────────────────── */
+.swatch-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.swatch {
+  display: flex;
+  flex-direction: column;
+}
+.swatch-block {
+  width: 80px;
+  height: 54px;
+}
+.swatch-block.wide { width: 120px; }
+.swatch-block.sm   { width: 58px; height: 40px; }
+.swatch-info {
+  margin-top: 5px;
+  font-size: 8.5px;
+  color: #555;
+  line-height: 1.5;
+}
+.swatch-hex {
+  font-size: 10px;
+  font-weight: 700;
+  color: #222;
+}
+
+/* ── Tint column ────────────────────────────────────── */
+.tint-col { display: flex; flex-direction: column; }
+.tint-block { width: 52px; height: 24px; }
+.tint-label { font-size: 8px; color: #888; margin-top: 2px; text-align: center; }
+
+/* ── Sequential scale ───────────────────────────────── */
+.scale-table { width: 100%; border-collapse: collapse; }
+.scale-table td { padding: 0; }
+.scale-name {
+  font-size: 9px; font-weight: 700; color: #555;
+  text-transform: uppercase; letter-spacing: .05em;
+  width: 80px; padding-right: 10px; vertical-align: middle;
+  white-space: nowrap;
+}
+.scale-steps { display: flex; height: 32px; }
+.scale-steps div { flex: 1; }
+.scale-hex-row { display: flex; }
+.scale-hex-row span { flex: 1; font-size: 7.5px; color: #999; text-align: center; padding-top: 2px; }
+.scale-wrap { padding: 3px 0 8px; }
+
+/* ── Two-col layout ─────────────────────────────────── */
+.two-col { display: flex; gap: 24px; }
+.col-main { flex: 1.4; }
+.col-side { flex: 1; }
+
+/* ── Divider ────────────────────────────────────────── */
+.divider { border: none; border-top: 1px solid #E0ECEC; margin: 8px 0; }
+
+/* ── Viz example box ────────────────────────────────── */
+.viz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.viz-box {
+  background: #F5F9F9;
+  border: 1px solid #E0ECEC;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.viz-title { font-size: 9px; font-weight: 700; color: #555; text-transform: uppercase; letter-spacing: .05em; }
+
+/* ── Bar chart preview ──────────────────────────────── */
+.bar-chart { display: flex; align-items: flex-end; gap: 4px; height: 52px; }
+.bar { flex: 1; border-radius: 0; }
+
+/* ── Donut preview ──────────────────────────────────── */
+.donut-wrap { display: flex; align-items: center; gap: 10px; }
+.donut {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: conic-gradient(var(--teal) 0% 38%, #66BDE1 38% 62%, #8FBFC1 62% 80%, #ccebeb 80% 100%);
+  flex-shrink: 0;
+  position: relative;
+}
+.donut::after {
+  content: '';
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 28px; height: 28px;
+  background: #F5F9F9; border-radius: 50%;
+}
+.donut-legend { display: flex; flex-direction: column; gap: 3px; }
+.legend-item { display: flex; align-items: center; gap: 5px; font-size: 8px; color: #555; }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── Stacked bar ────────────────────────────────────── */
+.stacked { display: flex; height: 20px; width: 100%; border-radius: 0; overflow: hidden; }
+.stacked div { display: flex; align-items: center; justify-content: center; font-size: 7px; color: #fff; font-weight: 700; }
+
+/* ── Map preview ────────────────────────────────────── */
+.map-legend { display: flex; flex-direction: column; gap: 3px; }
+.map-legend-item { display: flex; align-items: center; gap: 6px; font-size: 8px; color: #555; }
+.map-rect { width: 24px; height: 12px; }
+
+/* ── Intro page decorative ──────────────────────────── */
+.intro-accent {
+  position: absolute; right: 0; top: 0; bottom: 0;
+  width: 120px; background: var(--teal); opacity: .08;
+}
+
+/* Print */
+@media print {
+  body { background: none; }
+  .page { margin: 0; page-break-after: always; }
+  @page { size: A4 landscape; margin: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     PAGE 1 — COVER
+     ═══════════════════════════════════════════ -->
+<div class="page" style="background: var(--teal);">
+  
+  
+
+  
+
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 48px;position:relative;z-index:1;">
+    <div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin-bottom:14px;">Global WASH Cluster</div>
+    <div style="font-size:38px;font-weight:700;text-transform:uppercase;color:#fff;line-height:1.05;margin-bottom:12px;">COLOUR SYSTEM<br>GUIDANCE</div>
+    <div style="width:60px;height:4px;background:var(--yellow);margin-bottom:16px;"></div>
+    <div style="font-size:12px;color:rgba(255,255,255,.7);max-width:380px;line-height:1.6;">
+      A standardised colour system for humanitarian data visualisation aligned with the Global WASH Cluster. Ensures consistency, clarity, and usability across dashboards, maps, and reports.
+    </div>
+    <div style="margin-top:28px;font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.06em;">Version 2024 · For internal and partner use</div>
+  </div>
+
+  <div style="height:28px;background:rgba(0,0,0,.15);display:flex;align-items:center;padding:0 20px;position:relative;z-index:1;">
+    <span style="font-size:8px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.06em;">GWC Colour System Guidance 2024</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE 2 — PURPOSE & OVERVIEW
+     ═══════════════════════════════════════════ -->
+<div class="page">
+  <div class="header">
+    <div class="header-left">
+      
+      <span class="header-title">GWC Colour System Guidance</span>
+    </div>
+    <span class="header-section">1. Purpose &amp; Overview</span>
+  </div>
+
+  <div class="content">
+    <div class="two-col">
+      <div class="col-main">
+        <div class="section-title">Purpose</div>
+        <div class="section-sub">Why a standardised colour system?</div>
+        <div class="body-text">
+          <p>This guidance defines a standardised colour system for humanitarian data visualisation aligned with the Global WASH Cluster (GWC). It ensures <strong>consistency, clarity, and usability</strong> across dashboards, maps, and reports.</p>
+          <p>The system is designed to work across all GWC information management products — including Humanitarian Response Dashboards, situation reports, assessments, and publications — and at all levels: global, regional, and country (NCP).</p>
+        </div>
+
+        <hr class="divider" style="margin-top:14px;">
+
+        <div class="section-sub" style="margin-top:10px;">Scale types included</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+          <div style="display:flex;gap:10px;align-items:flex-start;">
+            <div style="width:32px;height:20px;background:var(--teal);flex-shrink:0;margin-top:2px;"></div>
+            <div><div style="font-size:10px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.04em;">Categorical</div><div style="font-size:9px;color:#666;margin-top:1px;line-height:1.4;">For population groups, locations, actors — no inherent order</div></div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:flex-start;">
+            <div style="display:flex;gap:2px;flex-shrink:0;margin-top:2px;"><div style="width:15px;height:20px;background:#3FA3A3;"></div><div style="width:15px;height:20px;background:#E8746B;"></div></div>
+            <div><div style="font-size:10px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.04em;">Binary</div><div style="font-size:9px;color:#666;margin-top:1px;line-height:1.4;">Yes/No answers in surveys and rapid assessments</div></div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:flex-start;">
+            <div style="display:flex;gap:0;flex-shrink:0;margin-top:2px;"><div style="width:6px;height:20px;background:#AFCFD1;"></div><div style="width:6px;height:20px;background:#8FBFC1;"></div><div style="width:6px;height:20px;background:#6FB0B2;"></div><div style="width:6px;height:20px;background:#3FA3A3;"></div><div style="width:6px;height:20px;background:#009999;"></div></div>
+            <div><div style="font-size:10px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.04em;">Sequential</div><div style="font-size:9px;color:#666;margin-top:1px;line-height:1.4;">Percentages, quantities, coverage — ordered, one direction</div></div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:flex-start;">
+            <div style="display:flex;gap:0;flex-shrink:0;margin-top:2px;"><div style="width:6px;height:20px;background:#009999;"></div><div style="width:6px;height:20px;background:#8FBFC1;"></div><div style="width:6px;height:20px;background:#F5F5F5;border:1px solid #ddd;"></div><div style="width:6px;height:20px;background:#F7B5AF;"></div><div style="width:6px;height:20px;background:#E36159;"></div></div>
+            <div><div style="font-size:10px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.04em;">Diverging</div><div style="font-size:9px;color:#666;margin-top:1px;line-height:1.4;">Likert scales — diverges from a neutral midpoint</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-side">
+        <div class="section-sub">Colour themes by WASH sub-sector</div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+          <div style="background:#CCE9F5;border-left:4px solid var(--water);padding:8px 10px;">
+            <div style="font-size:10px;font-weight:700;color:var(--water);text-transform:uppercase;letter-spacing:.05em;">Water</div>
+            <div style="font-size:9px;color:#444;margin-top:2px;line-height:1.4;">Sky blue scale — use for water access, supply, and quality indicators</div>
+          </div>
+          <div style="background:#DDD4EE;border-left:4px solid var(--sanitation);padding:8px 10px;">
+            <div style="font-size:10px;font-weight:700;color:var(--sanitation);text-transform:uppercase;letter-spacing:.05em;">Sanitation</div>
+            <div style="font-size:9px;color:#444;margin-top:2px;line-height:1.4;">Purple scale — use for sanitation coverage and facility indicators</div>
+          </div>
+          <div style="background:#CCE4D5;border-left:4px solid var(--hygiene);padding:8px 10px;">
+            <div style="font-size:10px;font-weight:700;color:var(--hygiene);text-transform:uppercase;letter-spacing:.05em;">Hygiene</div>
+            <div style="font-size:9px;color:#444;margin-top:2px;line-height:1.4;">Green scale — use for hygiene promotion and NFI distribution</div>
+          </div>
+        </div>
+
+        <hr class="divider" style="margin-top:14px;">
+        <div style="font-size:9px;color:#888;line-height:1.55;margin-top:6px;">
+          <strong style="color:#555;">When to use these colours:</strong> Apply this colour system across all GWC information management outputs — dashboards, maps, situation reports, infographics, and presentations. Always match the scale type to the analytical purpose of the data.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer"><span class="footer-text">GWC Colour System Guidance 2024 · Global WASH Cluster</span></div>
+  <div class="page-num">2</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE 3 — CATEGORICAL SCALES
+     ═══════════════════════════════════════════ -->
+<div class="page">
+  <div class="header">
+    <div class="header-left">
+      
+      <span class="header-title">GWC Colour System Guidance</span>
+    </div>
+    <span class="header-section">3. Categorical Scales</span>
+  </div>
+
+  <div class="content">
+    <div class="two-col">
+      <div class="col-main">
+        <div class="section-title">Categorical Scales</div>
+        <div class="section-sub">3.1 Multi-category (8 colours)</div>
+        <div class="body-text" style="margin-bottom:12px;">
+          <p>Use for population groups, locations, actors where no order is implied. Each colour is perceptually distinct and accessible.</p>
+        </div>
+
+        <div class="swatch-row">
+          <div class="swatch">
+            <div class="swatch-block" style="background:#6FB0B2;"></div>
+            <div class="swatch-info"><div class="swatch-hex">#6FB0B2</div>RGB 111/176/178<br>CMYK 38/1/0/30</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-block" style="background:#F08C84;"></div>
+            <div class="swatch-info"><div class="swatch-hex">#F08C84</div>RGB 240/140/132<br>CMYK 0/42/45/6</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-block" style="background:#5F7A91;"></div>
+            <div class="swatch-info"><div class="swatch-hex">#5F7A91</div>RGB 95/122/145<br>CMYK 34/16/0/43</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-block" style="background:#6E7178;"></div>
+            <div class="swatch-info"><div class="swatch-hex">#6E7178</div>RGB 110/113/120<br>CMYK 8/6/0/53</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-block" style="background:#FFD99F;"></div>
+            <div class="swatch-info"><div class="swatch-hex">#FFD99F</div>RGB 255/217/159<br>CMYK 0/15/38/0</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-block" style="background:#66BDE1;"></div>
+            <div class="swatch-info"><div class="swatch-hex">#66BDE1</div>RGB 102/189/225<br>CMYK 55/16/0/12</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-block" style="background:#9980CD;"></div>
+            <div class="swatch-info"><div class="swatch-hex">#9980CD</div>RGB 153/128/205<br>CMYK 25/38/0/20</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-block" style="background:#66AE81;"></div>
+            <div class="swatch-info"><div class="swatch-hex">#66AE81</div>RGB 102/174/129<br>CMYK 41/0/26/32</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-side">
+        <div class="section-sub">3.2 Binary (Yes / No)</div>
+        <div class="body-text" style="margin-bottom:12px;">
+          <p>Use for Yes/No answers in surveys or rapid assessments.</p>
+        </div>
+        <div class="swatch-row" style="gap:16px;">
+          <div class="swatch">
+            <div class="swatch-block wide" style="background:#3FA3A3;display:flex;align-items:center;justify-content:center;">
+              <span style="font-size:16px;font-weight:700;color:#fff;letter-spacing:.06em;">YES</span>
+            </div>
+            <div class="swatch-info"><div class="swatch-hex">#3FA3A3</div>RGB 63/163/163<br>CMYK 61/0/0/36</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-block wide" style="background:#E8746B;display:flex;align-items:center;justify-content:center;">
+              <span style="font-size:16px;font-weight:700;color:#fff;letter-spacing:.06em;">NO</span>
+            </div>
+            <div class="swatch-info"><div class="swatch-hex">#E8746B</div>RGB 232/116/107<br>CMYK 0/50/54/9</div>
+          </div>
+        </div>
+
+        <hr class="divider" style="margin-top:14px;">
+        <div class="section-sub" style="margin-top:8px;">Example — Multi-category bar chart</div>
+        <div class="viz-box" style="margin-top:4px;">
+          <div class="bar-chart" style="height:60px;">
+            <div class="bar" style="background:#6FB0B2;height:85%;"></div>
+            <div class="bar" style="background:#F08C84;height:60%;"></div>
+            <div class="bar" style="background:#5F7A91;height:72%;"></div>
+            <div class="bar" style="background:#6E7178;height:45%;"></div>
+            <div class="bar" style="background:#FFD99F;height:90%;"></div>
+            <div class="bar" style="background:#66BDE1;height:55%;"></div>
+            <div class="bar" style="background:#9980CD;height:68%;"></div>
+            <div class="bar" style="background:#66AE81;height:40%;"></div>
+          </div>
+          <div style="font-size:7.5px;color:#aaa;margin-top:3px;">Multi-category barplot using all 8 colours</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer"><span class="footer-text">GWC Colour System Guidance 2024 · Global WASH Cluster</span></div>
+  <div class="page-num">3</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE 4 — SEQUENTIAL SCALES (1)
+     ═══════════════════════════════════════════ -->
+<div class="page">
+  <div class="header">
+    <div class="header-left">
+      
+      <span class="header-title">GWC Colour System Guidance</span>
+    </div>
+    <span class="header-section">4. Sequential Scales (Discrete) — Part 1</span>
+  </div>
+
+  <div class="content">
+    <div class="section-title">Sequential Scales</div>
+    <div class="body-text" style="margin-bottom:10px;"><p>Use for percentages, quantities, and coverage. Each scale has five steps from lightest (lowest value) to darkest (highest value).</p></div>
+
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <!-- Teal -->
+      <div class="scale-wrap">
+        <div style="font-size:10px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Teal — General GWC (default scale)</div>
+        <div style="display:flex;align-items:stretch;gap:0;">
+          <div style="display:flex;flex-direction:column;gap:2px;width:90px;padding-right:10px;justify-content:center;">
+            <div style="font-size:8px;color:#888;">Light → Dark</div>
+            <div style="font-size:8px;color:#888;">Low → High</div>
+          </div>
+          <div style="flex:1;">
+            <div class="scale-steps"><div style="background:#AFCFD1;"></div><div style="background:#8FBFC1;"></div><div style="background:#6FB0B2;"></div><div style="background:#3FA3A3;"></div><div style="background:#009999;"></div></div>
+            <div class="scale-hex-row"><span>#AFCFD1</span><span>#8FBFC1</span><span>#6FB0B2</span><span>#3FA3A3</span><span>#009999</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Red -->
+      <div class="scale-wrap">
+        <div style="font-size:10px;font-weight:700;color:var(--coral);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Red — Alerts, severity, negative indicators</div>
+        <div style="display:flex;align-items:stretch;gap:0;">
+          <div style="width:90px;padding-right:10px;"></div>
+          <div style="flex:1;">
+            <div class="scale-steps"><div style="background:#FDECEA;"></div><div style="background:#F7B5AF;"></div><div style="background:#F08C84;"></div><div style="background:#E8746B;"></div><div style="background:#E36159;"></div></div>
+            <div class="scale-hex-row"><span>#FDECEA</span><span>#F7B5AF</span><span>#F08C84</span><span>#E8746B</span><span>#E36159</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dark Blue -->
+      <div class="scale-wrap">
+        <div style="font-size:10px;font-weight:700;color:var(--dark-blue);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Dark Blue — Depth, emphasis</div>
+        <div style="display:flex;align-items:stretch;gap:0;">
+          <div style="width:90px;padding-right:10px;"></div>
+          <div style="flex:1;">
+            <div class="scale-steps"><div style="background:#A3ADB8;"></div><div style="background:#7F91A3;"></div><div style="background:#5F7A91;"></div><div style="background:#3E637F;"></div><div style="background:#024E6C;"></div></div>
+            <div class="scale-hex-row"><span>#A3ADB8</span><span>#7F91A3</span><span>#5F7A91</span><span>#3E637F</span><span>#024E6C</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Neutral -->
+      <div class="scale-wrap">
+        <div style="font-size:10px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Neutral Grey — Background fills, non-data elements</div>
+        <div style="display:flex;align-items:stretch;gap:0;">
+          <div style="width:90px;padding-right:10px;"></div>
+          <div style="flex:1;">
+            <div class="scale-steps"><div style="background:#B3B5B9;"></div><div style="background:#8E9096;"></div><div style="background:#6E7178;"></div><div style="background:#565A61;"></div><div style="background:#333333;"></div></div>
+            <div class="scale-hex-row"><span>#B3B5B9</span><span>#8E9096</span><span>#6E7178</span><span>#565A61</span><span>#333333</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Yellow -->
+      <div class="scale-wrap">
+        <div style="font-size:10px;font-weight:700;color:var(--yellow);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Yellow — Highlights, headers (introduced 2024)</div>
+        <div style="display:flex;align-items:stretch;gap:0;">
+          <div style="width:90px;padding-right:10px;"></div>
+          <div style="flex:1;">
+            <div class="scale-steps"><div style="background:#FFF6E7;border:1px solid #eee;"></div><div style="background:#FFECCE;"></div><div style="background:#FFD99F;"></div><div style="background:#FFBF5E;"></div><div style="background:#FFB340;"></div></div>
+            <div class="scale-hex-row"><span>#FFF6E7</span><span>#FFECCE</span><span>#FFD99F</span><span>#FFBF5E</span><span>#FFB340</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer"><span class="footer-text">GWC Colour System Guidance 2024 · Global WASH Cluster</span></div>
+  <div class="page-num">4</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE 5 — SEQUENTIAL SCALES (WASH THEMES)
+     ═══════════════════════════════════════════ -->
+<div class="page">
+  <div class="header">
+    <div class="header-left">
+      
+      <span class="header-title">GWC Colour System Guidance</span>
+    </div>
+    <span class="header-section">4. Sequential Scales — WASH Sub-sector Themes</span>
+  </div>
+
+  <div class="content">
+    <div class="section-title" style="margin-bottom:4px;">WASH Sub-sector Theme Colours</div>
+    <div class="body-text" style="margin-bottom:14px;"><p>These colours are dedicated to the themes or sub-sectors of WASH: Water, Sanitation and Hygiene. Use them when developing information management products or communication materials that highlight an individual sub-sector. They can be combined with the general GWC colours.</p></div>
+
+    <div style="display:flex;gap:20px;">
+      <!-- Water -->
+      <div style="flex:1;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <div style="width:16px;height:16px;background:var(--water);border-radius:50%;flex-shrink:0;"></div>
+          <div style="font-size:11px;font-weight:700;color:var(--water);text-transform:uppercase;letter-spacing:.06em;">Water</div>
+        </div>
+        <div class="swatch-row" style="gap:4px;margin-bottom:8px;">
+          <div class="swatch"><div class="swatch-block sm" style="background:#CCE9F5;"></div><div class="swatch-info" style="font-size:7.5px;">#CCE9F5</div></div>
+          <div class="swatch"><div class="swatch-block sm" style="background:#99D3EB;"></div><div class="swatch-info" style="font-size:7.5px;">#99D3EB</div></div>
+          <div class="swatch"><div class="swatch-block sm" style="background:#66BDE1;"></div><div class="swatch-info" style="font-size:7.5px;">#66BDE1</div></div>
+          <div class="swatch"><div class="swatch-block sm" style="background:#46AED8;"></div><div class="swatch-info" style="font-size:7.5px;">#46AED8</div></div>
+          <div class="swatch"><div class="swatch-block sm" style="background:#28A1D2;"></div><div class="swatch-info" style="font-size:7.5px;font-weight:700;color:var(--water);">#28A1D2</div></div>
+        </div>
+        <div class="scale-steps" style="height:24px;"><div style="background:#CCE9F5;"></div><div style="background:#99D3EB;"></div><div style="background:#66BDE1;"></div><div style="background:#46AED8;"></div><div style="background:#28A1D2;"></div></div>
+        <div style="margin-top:8px;font-size:8.5px;color:#666;line-height:1.5;">RGB 40/161/210 · CMYK 73/20/5/0<br>H 197 · S 81 · B 82</div>
+        <div style="margin-top:6px;font-size:8px;color:#888;line-height:1.5;background:#F0F8FD;padding:6px 8px;border-left:3px solid var(--water);">Use for: water access, water supply coverage, water quality indicators, water trucking operations</div>
+      </div>
+
+      <!-- Sanitation -->
+      <div style="flex:1;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <div style="width:16px;height:16px;background:var(--sanitation);border-radius:50%;flex-shrink:0;"></div>
+          <div style="font-size:11px;font-weight:700;color:var(--sanitation);text-transform:uppercase;letter-spacing:.06em;">Sanitation</div>
+        </div>
+        <div class="swatch-row" style="gap:4px;margin-bottom:8px;">
+          <div class="swatch"><div class="swatch-block sm" style="background:#DDD4EE;"></div><div class="swatch-info" style="font-size:7.5px;">#DDD4EE</div></div>
+          <div class="swatch"><div class="swatch-block sm" style="background:#BBAADE;"></div><div class="swatch-info" style="font-size:7.5px;">#BBAADE</div></div>
+          <div class="swatch"><div class="swatch-block sm" style="background:#9980CD;"></div><div class="swatch-info" style="font-size:7.5px;">#9980CD</div></div>
+          <div class="swatch"><div class="swatch-block sm" style="background:#7355A9;"></div><div class="swatch-info" style="font-size:7.5px;">#7355A9</div></div>
+          <div class="swatch"><div class="swatch-block sm" style="background:#532F87;"></div><div class="swatch-info" style="font-size:7.5px;font-weight:700;color:var(--sanitation);">#532F87</div></div>
+        </div>
+        <div class="scale-steps" style="height:24px;"><div style="background:#DDD4EE;"></div><div style="background:#BBAADE;"></div><div style="background:#9980CD;"></div><div style="background:#7355A9;"></div><div style="background:#532F87;"></div></div>
+        <div style="margin-top:8px;font-size:8.5px;color:#666;line-height:1.5;">RGB 83/47/135 · CMYK 85/100/10/0<br>H 265 · S 65 · B 53</div>
+        <div style="margin-top:6px;font-size:8px;color:#888;line-height:1.5;background:#F5F2FA;padding:6px 8px;border-left:3px solid var(--sanitation);">Use for: sanitation coverage, latrine access, open defecation, facility type breakdowns</div>
+      </div>
+
+      <!-- Hygiene -->
+      <div style="flex:1;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <div style="width:16px;height:16px;background:var(--hygiene);border-radius:50%;flex-shrink:0;"></div>
+          <div style="font-size:11px;font-weight:700;color:var(--hygiene);text-transform:uppercase;letter-spacing:.06em;">Hygiene</div>
+        </div>
+        <div class="swatch-row" style="gap:4px;margin-bottom:8px;">
+          <div class="swatch"><div class="swatch-block sm" style="background:#CCE4D5;"></div><div class="swatch-info" style="font-size:7.5px;">#CCE4D5</div></div>
+          <div class="swatch"><div class="swatch-block sm" style="background:#99C9AB;"></div><div class="swatch-info" style="font-size:7.5px;">#99C9AB</div></div>
+          <div class="swatch"><div class="swatch-block sm" style="background:#66AE81;"></div><div class="swatch-info" style="font-size:7.5px;">#66AE81</div></div>
+          <div class="swatch"><div class="swatch-block sm" style="background:#33994B;"></div><div class="swatch-info" style="font-size:7.5px;">#33994B</div></div>
+          <div class="swatch"><div class="swatch-block sm" style="background:#008D48;"></div><div class="swatch-info" style="font-size:7.5px;font-weight:700;color:var(--hygiene);">#008D48</div></div>
+        </div>
+        <div class="scale-steps" style="height:24px;"><div style="background:#CCE4D5;"></div><div style="background:#99C9AB;"></div><div style="background:#66AE81;"></div><div style="background:#33994B;"></div><div style="background:#008D48;"></div></div>
+        <div style="margin-top:8px;font-size:8.5px;color:#666;line-height:1.5;">RGB 0/141/72 · CMYK 100/10/100/0<br>H 150 · S 100 · B 55</div>
+        <div style="margin-top:6px;font-size:8px;color:#888;line-height:1.5;background:#F0F8F4;padding:6px 8px;border-left:3px solid var(--hygiene);">Use for: hygiene promotion, handwashing, NFI distribution, menstrual hygiene management</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer"><span class="footer-text">GWC Colour System Guidance 2024 · Global WASH Cluster</span></div>
+  <div class="page-num">5</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE 6 — DIVERGING SCALE
+     ═══════════════════════════════════════════ -->
+<div class="page">
+  <div class="header">
+    <div class="header-left">
+      
+      <span class="header-title">GWC Colour System Guidance</span>
+    </div>
+    <span class="header-section">5. Diverging Scale</span>
+  </div>
+
+  <div class="content">
+    <div class="two-col">
+      <div class="col-main">
+        <div class="section-title">Diverging Scale</div>
+        <div class="section-sub">Use for Likert scales and bipolar data</div>
+        <div class="body-text" style="margin-bottom:14px;">
+          <p>The diverging scale is used when data has a meaningful neutral midpoint — typically Likert-type survey questions (e.g. Strongly agree → Strongly disagree) or any indicator that diverges from a critical threshold.</p>
+          <p>The scale combines the Teal (positive) and Red (negative) sequential palettes with a neutral midpoint.</p>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <div style="display:flex;height:44px;margin-bottom:6px;">
+            <div style="flex:1;background:#009999;display:flex;align-items:center;justify-content:center;"><span style="font-size:8px;font-weight:700;color:#fff;">Strongly agree</span></div>
+            <div style="flex:1;background:#8FBFC1;display:flex;align-items:center;justify-content:center;"><span style="font-size:8px;font-weight:700;color:#fff;">Agree</span></div>
+            <div style="flex:1;background:#F5F5F5;border-top:1px solid #ddd;border-bottom:1px solid #ddd;display:flex;align-items:center;justify-content:center;"><span style="font-size:8px;color:#aaa;">Neutral</span></div>
+            <div style="flex:1;background:#F7B5AF;display:flex;align-items:center;justify-content:center;"><span style="font-size:8px;font-weight:700;color:#fff;">Disagree</span></div>
+            <div style="flex:1;background:#E36159;display:flex;align-items:center;justify-content:center;"><span style="font-size:8px;font-weight:700;color:#fff;">Strongly disagree</span></div>
+          </div>
+          <div style="display:flex;">
+            <div style="flex:1;text-align:center;font-size:7.5px;color:#009999;font-weight:700;">#009999</div>
+            <div style="flex:1;text-align:center;font-size:7.5px;color:#666;">#8FBFC1</div>
+            <div style="flex:1;text-align:center;font-size:7.5px;color:#aaa;">#F5F5F5</div>
+            <div style="flex:1;text-align:center;font-size:7.5px;color:#666;">#F7B5AF</div>
+            <div style="flex:1;text-align:center;font-size:7.5px;color:var(--coral);font-weight:700;">#E36159</div>
+          </div>
+        </div>
+
+        <div style="margin-top:6px;">
+          <div style="font-size:10px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;">Colour specs</div>
+          <table style="font-size:9px;color:#555;border-collapse:collapse;width:100%;">
+            <thead><tr style="background:#F5F9F9;"><th style="text-align:left;padding:4px 8px;font-weight:700;text-transform:uppercase;font-size:8px;color:#888;letter-spacing:.04em;">Position</th><th style="text-align:left;padding:4px 8px;font-weight:700;text-transform:uppercase;font-size:8px;color:#888;letter-spacing:.04em;">Hex</th><th style="text-align:left;padding:4px 8px;font-weight:700;text-transform:uppercase;font-size:8px;color:#888;letter-spacing:.04em;">RGB</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #eee;"><td style="padding:4px 8px;"><span style="display:inline-block;width:10px;height:10px;background:#009999;margin-right:5px;vertical-align:middle;"></span>Positive (strong)</td><td style="padding:4px 8px;font-weight:700;">#009999</td><td style="padding:4px 8px;">0 / 153 / 153</td></tr>
+              <tr style="border-bottom:1px solid #eee;background:#fafafa;"><td style="padding:4px 8px;"><span style="display:inline-block;width:10px;height:10px;background:#8FBFC1;margin-right:5px;vertical-align:middle;"></span>Positive (mild)</td><td style="padding:4px 8px;font-weight:700;">#8FBFC1</td><td style="padding:4px 8px;">143 / 191 / 193</td></tr>
+              <tr style="border-bottom:1px solid #eee;"><td style="padding:4px 8px;"><span style="display:inline-block;width:10px;height:10px;background:#F5F5F5;border:1px solid #ddd;margin-right:5px;vertical-align:middle;"></span>Neutral (midpoint)</td><td style="padding:4px 8px;font-weight:700;">#F5F5F5</td><td style="padding:4px 8px;">245 / 245 / 245</td></tr>
+              <tr style="border-bottom:1px solid #eee;background:#fafafa;"><td style="padding:4px 8px;"><span style="display:inline-block;width:10px;height:10px;background:#F7B5AF;margin-right:5px;vertical-align:middle;"></span>Negative (mild)</td><td style="padding:4px 8px;font-weight:700;">#F7B5AF</td><td style="padding:4px 8px;">247 / 181 / 175</td></tr>
+              <tr><td style="padding:4px 8px;"><span style="display:inline-block;width:10px;height:10px;background:#E36159;margin-right:5px;vertical-align:middle;"></span>Negative (strong)</td><td style="padding:4px 8px;font-weight:700;">#E36159</td><td style="padding:4px 8px;">227 / 97 / 89</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="col-side">
+        <div class="section-sub">Example visualisations</div>
+
+        <!-- Stacked bar example -->
+        <div class="viz-box" style="margin-bottom:10px;">
+          <div class="viz-title">Single stacked barplot (Likert)</div>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
+            <div style="font-size:8px;color:#888;margin-bottom:2px;">Q: "WASH services meet our community's needs"</div>
+            <div class="stacked">
+              <div style="flex:2;background:#009999;">28%</div>
+              <div style="flex:2.4;background:#8FBFC1;">34%</div>
+              <div style="flex:.8;background:#F5F5F5;color:#aaa;">11%</div>
+              <div style="flex:1.4;background:#F7B5AF;color:#555;">19%</div>
+              <div style="flex:.6;background:#E36159;">8%</div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">
+              <div style="display:flex;align-items:center;gap:3px;font-size:7px;color:#666;"><div style="width:8px;height:8px;background:#009999;"></div>Strongly agree</div>
+              <div style="display:flex;align-items:center;gap:3px;font-size:7px;color:#666;"><div style="width:8px;height:8px;background:#8FBFC1;"></div>Agree</div>
+              <div style="display:flex;align-items:center;gap:3px;font-size:7px;color:#666;"><div style="width:8px;height:8px;background:#F5F5F5;border:1px solid #ddd;"></div>Neutral</div>
+              <div style="display:flex;align-items:center;gap:3px;font-size:7px;color:#666;"><div style="width:8px;height:8px;background:#F7B5AF;"></div>Disagree</div>
+              <div style="display:flex;align-items:center;gap:3px;font-size:7px;color:#666;"><div style="width:8px;height:8px;background:#E36159;"></div>Strongly disagree</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Choropleth example -->
+        <div class="viz-box">
+          <div class="viz-title">Choropleth map legend</div>
+          <div class="map-legend" style="margin-top:6px;">
+            <div class="map-legend-item"><div class="map-rect" style="background:#009999;"></div>Highest coverage</div>
+            <div class="map-legend-item"><div class="map-rect" style="background:#8FBFC1;"></div>Above average</div>
+            <div class="map-legend-item"><div class="map-rect" style="background:#F5F5F5;border:1px solid #ddd;"></div>Average / neutral</div>
+            <div class="map-legend-item"><div class="map-rect" style="background:#F7B5AF;"></div>Below average</div>
+            <div class="map-legend-item"><div class="map-rect" style="background:#E36159;"></div>Critical gap</div>
+            <div class="map-legend-item"><div class="map-rect" style="background:#ccc;"></div>No data</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer"><span class="footer-text">GWC Colour System Guidance 2024 · Global WASH Cluster</span></div>
+  <div class="page-num">6</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE 7 — VISUALISATION EXAMPLES
+     ═══════════════════════════════════════════ -->
+<div class="page">
+  <div class="header">
+    <div class="header-left">
+      
+      <span class="header-title">GWC Colour System Guidance</span>
+    </div>
+    <span class="header-section">6. Visualisation Examples</span>
+  </div>
+
+  <div class="content">
+    <div class="section-title" style="margin-bottom:4px;">Visualisation Examples</div>
+    <div class="body-text" style="margin-bottom:12px;"><p>The following examples illustrate correct use of the GWC colour system across common chart types used in WASH humanitarian reporting.</p></div>
+
+    <div class="viz-grid">
+      <!-- Donut WASH -->
+      <div class="viz-box">
+        <div class="viz-title">Donut chart — WASH (categorical)</div>
+        <div class="donut-wrap" style="margin-top:6px;">
+          <div class="donut" style="background: conic-gradient(#28A1D2 0% 38%, #532F87 38% 64%, #008D48 64% 100%);"></div>
+          <div class="donut-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#28A1D2;"></div>Water — 38%</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#532F87;"></div>Sanitation — 26%</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#008D48;"></div>Hygiene — 36%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Donut Water theme -->
+      <div class="viz-box">
+        <div class="viz-title">Donut chart — Water theme (sequential)</div>
+        <div class="donut-wrap" style="margin-top:6px;">
+          <div class="donut" style="background: conic-gradient(#28A1D2 0% 30%, #46AED8 30% 58%, #66BDE1 58% 78%, #99D3EB 78% 100%);"></div>
+          <div class="donut-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#28A1D2;"></div>Piped — 30%</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#46AED8;"></div>Borehole — 28%</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#66BDE1;"></div>Trucking — 20%</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#99D3EB;"></div>Other — 22%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Multi-line -->
+      <div class="viz-box">
+        <div class="viz-title">Multi-line thematic plot</div>
+        <div style="position:relative;height:64px;margin-top:6px;padding-left:8px;">
+          <svg width="100%" height="64" viewBox="0 0 240 64" preserveAspectRatio="none">
+            <polyline points="0,48 40,40 80,28 120,20 160,24 200,14 240,10" fill="none" stroke="#28A1D2" stroke-width="2"/>
+            <polyline points="0,52 40,50 80,44 120,38 160,35 200,30 240,26" fill="none" stroke="#532F87" stroke-width="2"/>
+            <polyline points="0,56 40,54 80,50 120,46 160,42 200,40 240,36" fill="none" stroke="#008D48" stroke-width="2"/>
+          </svg>
+          <div style="position:absolute;bottom:-4px;left:8px;display:flex;gap:10px;">
+            <div style="display:flex;align-items:center;gap:3px;font-size:7px;color:#666;"><div style="width:12px;height:2px;background:#28A1D2;"></div>Water</div>
+            <div style="display:flex;align-items:center;gap:3px;font-size:7px;color:#666;"><div style="width:12px;height:2px;background:#532F87;"></div>Sanitation</div>
+            <div style="display:flex;align-items:center;gap:3px;font-size:7px;color:#666;"><div style="width:12px;height:2px;background:#008D48;"></div>Hygiene</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dual barplot -->
+      <div class="viz-box">
+        <div class="viz-title">Dual barplot (multi-category)</div>
+        <div style="display:flex;gap:6px;align-items:flex-end;height:60px;margin-top:6px;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;">
+            <div style="display:flex;gap:2px;align-items:flex-end;flex:1;width:100%;">
+              <div style="flex:1;height:44px;background:#6FB0B2;"></div>
+              <div style="flex:1;height:28px;background:#F08C84;"></div>
+            </div>
+            <div style="font-size:7px;color:#888;">Location A</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;">
+            <div style="display:flex;gap:2px;align-items:flex-end;flex:1;width:100%;">
+              <div style="flex:1;height:36px;background:#6FB0B2;"></div>
+              <div style="flex:1;height:48px;background:#F08C84;"></div>
+            </div>
+            <div style="font-size:7px;color:#888;">Location B</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;">
+            <div style="display:flex;gap:2px;align-items:flex-end;flex:1;width:100%;">
+              <div style="flex:1;height:52px;background:#6FB0B2;"></div>
+              <div style="flex:1;height:20px;background:#F08C84;"></div>
+            </div>
+            <div style="font-size:7px;color:#888;">Location C</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;">
+            <div style="display:flex;gap:2px;align-items:flex-end;flex:1;width:100%;">
+              <div style="flex:1;height:30px;background:#6FB0B2;"></div>
+              <div style="flex:1;height:40px;background:#F08C84;"></div>
+            </div>
+            <div style="font-size:7px;color:#888;">Location D</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:6px;">
+          <div style="display:flex;align-items:center;gap:3px;font-size:7px;color:#666;"><div style="width:8px;height:8px;background:#6FB0B2;"></div>Baseline</div>
+          <div style="display:flex;align-items:center;gap:3px;font-size:7px;color:#666;"><div style="width:8px;height:8px;background:#F08C84;"></div>Current</div>
+        </div>
+      </div>
+
+      <!-- Sankey -->
+      <div class="viz-box">
+        <div class="viz-title">Sankey chart (flow)</div>
+        <div style="position:relative;height:70px;margin-top:4px;">
+          <svg width="100%" height="70" viewBox="0 0 240 70">
+            <path d="M0,5 C60,5 60,15 120,15 C180,15 180,5 240,5" fill="none" stroke="#28A1D2" stroke-width="8" opacity=".8"/>
+            <path d="M0,22 C60,22 60,30 120,30 C180,30 180,38 240,38" fill="none" stroke="#532F87" stroke-width="10" opacity=".7"/>
+            <path d="M0,40 C60,40 60,50 120,50 C180,50 180,58 240,58" fill="none" stroke="#008D48" stroke-width="6" opacity=".8"/>
+            <path d="M0,55 C60,55 60,62 120,62 C180,62 180,65 240,65" fill="none" stroke="#FFD99F" stroke-width="4" opacity=".8"/>
+          </svg>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:3px;font-size:7px;color:#666;"><div style="width:12px;height:3px;background:#28A1D2;"></div>Water</div>
+          <div style="display:flex;align-items:center;gap:3px;font-size:7px;color:#666;"><div style="width:12px;height:3px;background:#532F87;"></div>Sanitation</div>
+          <div style="display:flex;align-items:center;gap:3px;font-size:7px;color:#666;"><div style="width:12px;height:3px;background:#008D48;"></div>Hygiene</div>
+          <div style="display:flex;align-items:center;gap:3px;font-size:7px;color:#666;"><div style="width:12px;height:3px;background:#FFD99F;"></div>Multi-sector</div>
+        </div>
+      </div>
+
+      <!-- Choropleth -->
+      <div class="viz-box">
+        <div class="viz-title">Choropleth map (sequential teal)</div>
+        <div style="display:flex;gap:8px;align-items:flex-start;margin-top:6px;">
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:3px;flex:1;">
+            <div style="height:20px;background:#009999;"></div><div style="height:20px;background:#3FA3A3;"></div><div style="height:20px;background:#AFCFD1;"></div><div style="height:20px;background:#009999;"></div>
+            <div style="height:20px;background:#6FB0B2;"></div><div style="height:20px;background:#AFCFD1;"></div><div style="height:20px;background:#3FA3A3;"></div><div style="height:20px;background:#8FBFC1;"></div>
+            <div style="height:20px;background:#ccc;"></div><div style="height:20px;background:#009999;"></div><div style="height:20px;background:#6FB0B2;"></div><div style="height:20px;background:#ccc;"></div>
+          </div>
+          <div class="map-legend">
+            <div class="map-legend-item"><div class="map-rect" style="background:#009999;height:8px;"></div>&gt;80%</div>
+            <div class="map-legend-item"><div class="map-rect" style="background:#3FA3A3;height:8px;"></div>60–80%</div>
+            <div class="map-legend-item"><div class="map-rect" style="background:#6FB0B2;height:8px;"></div>40–60%</div>
+            <div class="map-legend-item"><div class="map-rect" style="background:#8FBFC1;height:8px;"></div>20–40%</div>
+            <div class="map-legend-item"><div class="map-rect" style="background:#AFCFD1;height:8px;"></div>&lt;20%</div>
+            <div class="map-legend-item"><div class="map-rect" style="background:#ccc;height:8px;"></div>No data</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer"><span class="footer-text">GWC Colour System Guidance 2024 · Global WASH Cluster</span></div>
+  <div class="page-num">7</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE 8 — USAGE RULES & QUICK REF
+     ═══════════════════════════════════════════ -->
+<div class="page">
+  <div class="header">
+    <div class="header-left">
+      
+      <span class="header-title">GWC Colour System Guidance</span>
+    </div>
+    <span class="header-section">7. Usage Rules &amp; Quick Reference</span>
+  </div>
+
+  <div class="content">
+    <div class="two-col">
+      <div class="col-main">
+        <div class="section-title">Usage Rules</div>
+        <div class="section-sub">Matching scale type to data type</div>
+        <table style="font-size:9px;color:#555;border-collapse:collapse;width:100%;margin-bottom:14px;">
+          <thead><tr style="background:#009999;"><th style="text-align:left;padding:5px 8px;font-weight:700;text-transform:uppercase;font-size:8px;color:#fff;letter-spacing:.04em;">Data type</th><th style="text-align:left;padding:5px 8px;font-weight:700;text-transform:uppercase;font-size:8px;color:#fff;letter-spacing:.04em;">Scale to use</th><th style="text-align:left;padding:5px 8px;font-weight:700;text-transform:uppercase;font-size:8px;color:#fff;letter-spacing:.04em;">Example</th></tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #eee;"><td style="padding:5px 8px;">Unordered categories</td><td style="padding:5px 8px;font-weight:700;color:var(--teal);">Categorical (8 colours)</td><td style="padding:5px 8px;">Actor types, location names</td></tr>
+            <tr style="border-bottom:1px solid #eee;background:#fafafa;"><td style="padding:5px 8px;">Yes / No answers</td><td style="padding:5px 8px;font-weight:700;color:var(--teal);">Binary</td><td style="padding:5px 8px;">Survey responses, access</td></tr>
+            <tr style="border-bottom:1px solid #eee;"><td style="padding:5px 8px;">Percentages / quantities</td><td style="padding:5px 8px;font-weight:700;color:var(--teal);">Sequential (choose theme)</td><td style="padding:5px 8px;">Coverage %, people reached</td></tr>
+            <tr style="border-bottom:1px solid #eee;background:#fafafa;"><td style="padding:5px 8px;">Likert / bipolar</td><td style="padding:5px 8px;font-weight:700;color:var(--teal);">Diverging</td><td style="padding:5px 8px;">Satisfaction, agreement</td></tr>
+            <tr style="border-bottom:1px solid #eee;"><td style="padding:5px 8px;">Water-specific data</td><td style="padding:5px 8px;font-weight:700;color:var(--water);">Water theme scale</td><td style="padding:5px 8px;">Water source type, quality</td></tr>
+            <tr style="border-bottom:1px solid #eee;background:#fafafa;"><td style="padding:5px 8px;">Sanitation data</td><td style="padding:5px 8px;font-weight:700;color:var(--sanitation);">Sanitation theme scale</td><td style="padding:5px 8px;">Latrine coverage, ODF</td></tr>
+            <tr><td style="padding:5px 8px;">Hygiene data</td><td style="padding:5px 8px;font-weight:700;color:var(--hygiene);">Hygiene theme scale</td><td style="padding:5px 8px;">Handwashing, NFI dist.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="section-sub">Key dos &amp; don'ts</div>
+        <div style="display:flex;gap:16px;">
+          <div style="flex:1;">
+            <div style="font-size:9px;font-weight:700;color:#008D48;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">✓ Do</div>
+            <div style="font-size:9px;color:#444;line-height:1.6;">
+              Match scale to data type<br>
+              Use teal as the dominant colour<br>
+              Combine sub-sector scales with GWC general<br>
+              Keep colours consistent across a product<br>
+              Use diverging only when a midpoint is meaningful
+            </div>
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:9px;font-weight:700;color:#E36159;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">✗ Don't</div>
+            <div style="font-size:9px;color:#444;line-height:1.6;">
+              Mix sub-sector theme scales arbitrarily<br>
+              Use red for non-negative data<br>
+              Use categorical scale for ordered data<br>
+              Invent new colours outside this system<br>
+              Use the diverging scale for ordinal counts
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-side">
+        <div class="section-sub">Quick reference — all hex values</div>
+        <div style="font-size:8.5px;color:#555;line-height:1.8;">
+          <div style="font-weight:700;color:#009999;margin-top:4px;">General GWC</div>
+          <div><span style="display:inline-block;width:10px;height:10px;background:#009999;margin-right:4px;vertical-align:middle;"></span>#009999 · GWC Teal</div>
+          <div><span style="display:inline-block;width:10px;height:10px;background:#024E6C;margin-right:4px;vertical-align:middle;"></span>#024E6C · Dark Blue</div>
+          <div><span style="display:inline-block;width:10px;height:10px;background:#8CBFBF;margin-right:4px;vertical-align:middle;"></span>#8CBFBF · Light Teal</div>
+          <div><span style="display:inline-block;width:10px;height:10px;background:#E36159;margin-right:4px;vertical-align:middle;"></span>#E36159 · Coral</div>
+          <div><span style="display:inline-block;width:10px;height:10px;background:#383F48;margin-right:4px;vertical-align:middle;"></span>#383F48 · Charcoal</div>
+          <div><span style="display:inline-block;width:10px;height:10px;background:#FFB340;margin-right:4px;vertical-align:middle;"></span>#FFB340 · Yellow (2024)</div>
+
+          <div style="font-weight:700;color:#28A1D2;margin-top:8px;">Water</div>
+          <div>#CCE9F5 · #99D3EB · #66BDE1 · #46AED8 · <strong style="color:#28A1D2;">#28A1D2</strong></div>
+
+          <div style="font-weight:700;color:#532F87;margin-top:6px;">Sanitation</div>
+          <div>#DDD4EE · #BBAADE · #9980CD · #7355A9 · <strong style="color:#532F87;">#532F87</strong></div>
+
+          <div style="font-weight:700;color:#008D48;margin-top:6px;">Hygiene</div>
+          <div>#CCE4D5 · #99C9AB · #66AE81 · #33994B · <strong style="color:#008D48;">#008D48</strong></div>
+
+          <div style="font-weight:700;color:#555;margin-top:8px;">Categorical (8)</div>
+          <div>#6FB0B2 · #F08C84 · #5F7A91 · #6E7178</div>
+          <div>#FFD99F · #66BDE1 · #9980CD · #66AE81</div>
+
+          <div style="font-weight:700;color:#555;margin-top:6px;">Binary</div>
+          <div><strong style="color:#3FA3A3;">#3FA3A3</strong> YES · <strong style="color:#E8746B;">#E8746B</strong> NO</div>
+        </div>
+
+        <hr class="divider" style="margin-top:12px;">
+        <div style="font-size:8px;color:#aaa;line-height:1.6;margin-top:6px;">
+          Further guidance: GWC Style Guide 2024<br>
+          Contact: globalwashcluster@unicef.org<br>
+          Templates: washcluster.net/im-toolkitpage
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer"><span class="footer-text">GWC Colour System Guidance 2024 · Global WASH Cluster</span></div>
+  <div class="page-num">8</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 16px 20px; background: #fff; font-family: 'Arial Narrow', Arial, sans-serif; }
+  .table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 16px; }
+  .table thead th { background: #009999; color: #fff; font-weight: 700; text-align: left; padding: 8px 10px; text-transform: uppercase; font-size: 11px; letter-spacing: .04em; }
+  .table td { padding: 6px 10px; border-bottom: 1px solid #eee; color: #333; vertical-align: middle; }
+  .table tr:nth-child(even) td { background: #F5F9F9; }
+  .tag { display: inline-block; padding: 1px 7px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+  .section { font-size: 10px; font-weight: 700; letter-spacing:.08em; text-transform: uppercase; color: #888; margin-bottom: 8px; }
+</style>
+</head><body>
+<div class="section">Report table pattern</div>
+<table class="table">
+  <thead>
+    <tr><th>Country</th><th>NCP Status</th><th>People in Need</th><th>% Reached</th><th>Theme</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Sudan</strong></td>
+      <td><span class="tag" style="background:#009999;color:#fff">Active</span></td>
+      <td>8,200,000</td>
+      <td><span style="color:#008D48;font-weight:700">72%</span></td>
+      <td><span class="tag" style="background:#CCE9F5;color:#024E6C">Water</span></td>
+    </tr>
+    <tr>
+      <td><strong>Haiti</strong></td>
+      <td><span class="tag" style="background:#009999;color:#fff">Active</span></td>
+      <td>3,100,000</td>
+      <td><span style="color:#E36159;font-weight:700">41%</span></td>
+      <td><span class="tag" style="background:#DDD4EE;color:#532F87">Sanitation</span></td>
+    </tr>
+    <tr>
+      <td><strong>Yemen</strong></td>
+      <td><span class="tag" style="background:#FFB340;color:#333">Updated</span></td>
+      <td>14,500,000</td>
+      <td><span style="color:#FFB340;font-weight:700">58%</span></td>
+      <td><span class="tag" style="background:#ccebeb;color:#009999">WASH</span></td>
+    </tr>
+    <tr>
+      <td><strong>Ethiopia</strong></td>
+      <td><span class="tag" style="background:#383F48;color:#fff">Archived</span></td>
+      <td>5,600,000</td>
+      <td><span style="color:#008D48;font-weight:700">89%</span></td>
+      <td><span class="tag" style="background:#CCE4D5;color:#008D48">Hygiene</span></td>
+    </tr>
+  </tbody>
+</table>
+</body></html>

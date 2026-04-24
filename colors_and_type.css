@@ -1,0 +1,316 @@
+/* ============================================================
+   GLOBAL WASH CLUSTER — Design Tokens
+   Version: December 2024
+   ============================================================ */
+
+/* ── Fonts ─────────────────────────────────────────────────── */
+@font-face {
+  font-family: 'Arial Narrow';
+  src: url('./fonts/Arial Narrow.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Arial Narrow';
+  src: url('./fonts/Arial Narrow Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Roboto Condensed';
+  src: url('./fonts/RobotoCondensed-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Roboto Condensed';
+  src: url('./fonts/RobotoCondensed-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* ── Base Colour Palette ────────────────────────────────────── */
+:root {
+
+  /* Primary */
+  --gwc-teal:        #009999;   /* GWC Blue — dominant brand colour */
+  --gwc-teal-80:     #33adad;
+  --gwc-teal-65:     #55bbbb;
+  --gwc-teal-50:     #80cccc;
+  --gwc-teal-30:     #99d6d6;  /* approx 30% */
+  --gwc-teal-15:     #ccebeb;
+
+  /* Complementary */
+  --gwc-light-teal:  #8CBFBF;   /* section backgrounds, dividers */
+  --gwc-dark-blue:   #024E6C;   /* hyperlinks in reports, strong emphasis */
+  --gwc-coral:       #E36159;   /* alerts, negative data, contrast */
+  --gwc-charcoal:    #383F48;   /* dark backgrounds, slide decks */
+  --gwc-yellow:      #FFB340;   /* 2024 – headlines & header emphasis */
+
+  /* Neutrals */
+  --gwc-black:       #000000;
+  --gwc-gray-dark:   #333333;   /* body text */
+  --gwc-gray-mid:    #555860;   /* website secondary text */
+  --gwc-gray-light:  #8E9096;
+  --gwc-gray-pale:   #B3B5B9;
+  --gwc-white:       #FFFFFF;
+
+  /* WASH Sub-sector Themes */
+  --wash-water:      #28A1D2;   /* Water theme */
+  --wash-sanitation: #532F87;   /* Sanitation theme */
+  --wash-hygiene:    #008D48;   /* Hygiene theme */
+
+  /* ── Data Visualisation: Categorical (8-colour) ── */
+  --dv-cat-1: #6FB0B2;
+  --dv-cat-2: #F08C84;
+  --dv-cat-3: #5F7A91;
+  --dv-cat-4: #6E7178;
+  --dv-cat-5: #FFD99F;
+  --dv-cat-6: #66BDE1;
+  --dv-cat-7: #9980CD;
+  --dv-cat-8: #66AE81;
+
+  /* Binary */
+  --dv-yes:   #3FA3A3;
+  --dv-no:    #E8746B;
+
+  /* ── Sequential: Teal ── */
+  --seq-teal-1: #AFCFD1;
+  --seq-teal-2: #8FBFC1;
+  --seq-teal-3: #6FB0B2;
+  --seq-teal-4: #3FA3A3;
+  --seq-teal-5: #009999;
+
+  /* ── Sequential: Red ── */
+  --seq-red-1: #FDECEA;
+  --seq-red-2: #F7B5AF;
+  --seq-red-3: #F08C84;
+  --seq-red-4: #E8746B;
+  --seq-red-5: #E36159;
+
+  /* ── Sequential: Dark Blue ── */
+  --seq-blue-1: #A3ADB8;
+  --seq-blue-2: #7F91A3;
+  --seq-blue-3: #5F7A91;
+  --seq-blue-4: #3E637F;
+  --seq-blue-5: #024E6C;
+
+  /* ── Sequential: Neutral ── */
+  --seq-neutral-1: #B3B5B9;
+  --seq-neutral-2: #8E9096;
+  --seq-neutral-3: #6E7178;
+  --seq-neutral-4: #565A61;
+  --seq-neutral-5: #333333;
+
+  /* ── Sequential: Yellow ── */
+  --seq-yellow-1: #FFF6E7;
+  --seq-yellow-2: #FFECCE;
+  --seq-yellow-3: #FFD99F;
+  --seq-yellow-4: #FFBF5E;
+  --seq-yellow-5: #FFB340;
+
+  /* ── Sequential: Water Theme ── */
+  --seq-water-1: #CCE9F5;
+  --seq-water-2: #99D3EB;
+  --seq-water-3: #66BDE1;
+  --seq-water-4: #46AED8;
+  --seq-water-5: #28A1D2;
+
+  /* ── Sequential: Sanitation Theme ── */
+  --seq-san-1: #DDD4EE;
+  --seq-san-2: #BBAADE;
+  --seq-san-3: #9980CD;
+  --seq-san-4: #7355A9;
+  --seq-san-5: #532F87;
+
+  /* ── Sequential: Hygiene Theme ── */
+  --seq-hyg-1: #CCE4D5;
+  --seq-hyg-2: #99C9AB;
+  --seq-hyg-3: #66AE81;
+  --seq-hyg-4: #33994B;
+  --seq-hyg-5: #008D48;
+
+  /* ── Diverging ── */
+  --div-1: #009999;
+  --div-2: #8FBFC1;
+  --div-mid: #F5F5F5;
+  --div-4: #F7B5AF;
+  --div-5: #E36159;
+
+  /* ── Semantic Colour Roles ── */
+  --color-bg:           var(--gwc-white);
+  --color-bg-subtle:    #F5F5F5;
+  --color-bg-brand:     var(--gwc-teal);
+  --color-bg-dark:      var(--gwc-charcoal);
+
+  --color-text-primary:   var(--gwc-gray-dark);
+  --color-text-heading:   var(--gwc-black);
+  --color-text-brand:     var(--gwc-teal);
+  --color-text-emphasis:  var(--gwc-yellow);
+  --color-text-muted:     var(--gwc-gray-mid);
+  --color-text-inverse:   var(--gwc-white);
+
+  --color-link-report:  var(--gwc-dark-blue);
+  --color-link-email:   var(--gwc-teal);
+  --color-border:       #D0D3D6;
+  --color-divider:      var(--gwc-light-teal);
+
+  --color-positive:     var(--wash-hygiene);
+  --color-negative:     var(--gwc-coral);
+  --color-warning:      var(--gwc-yellow);
+  --color-info:         var(--gwc-teal);
+
+  /* ── Typography: Font Families ── */
+  --font-reports:  'Arial Narrow', 'Arial', sans-serif;
+  --font-website:  'Roboto Condensed', 'Arial Narrow', sans-serif;
+  --font-social:   'Montserrat', 'Arial', sans-serif;  /* loaded via CDN in social assets */
+  --font-mono:     'Courier New', monospace;
+
+  /* ── Typography: Scale (reports) ── */
+  --text-xs:    7pt;    /* footnotes only */
+  --text-sm:    8pt;    /* min print size */
+  --text-base:  10pt;   /* body text reports */
+  --text-md:    11pt;
+  --text-lg:    14pt;   /* sub-headers */
+  --text-xl:    18pt;   /* section titles */
+  --text-2xl:   24pt;   /* page titles */
+  --text-3xl:   32pt;   /* cover titles */
+
+  /* ── Typography: Scale (web px) ── */
+  --text-web-xs:   12px;
+  --text-web-sm:   14px;
+  --text-web-base: 16px;
+  --text-web-md:   18px;
+  --text-web-lg:   22px;
+  --text-web-xl:   28px;
+  --text-web-2xl:  36px;
+  --text-web-3xl:  48px;
+
+  /* ── Spacing ── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+  --space-10: 128px;
+
+  /* ── Border Radius ── */
+  --radius-none: 0;
+  --radius-sm:   2px;   /* subtle; used in social media only */
+  --radius-md:   4px;
+  --radius-pill: 999px;
+
+  /* ── Shadows ── */
+  --shadow-none: none;
+  --shadow-sm:   0 1px 3px rgba(0,0,0,.12);
+  --shadow-md:   0 2px 8px rgba(0,0,0,.15);
+
+  /* ── Layout ── */
+  --max-width-doc:    210mm;   /* A4 */
+  --max-width-report: 180mm;   /* content column */
+  --max-width-web:    1200px;
+}
+
+/* ── Semantic Typography Classes ── */
+
+/* Reports */
+.gwc-h1 {
+  font-family: var(--font-reports);
+  font-weight: 700;
+  font-size: var(--text-2xl);
+  color: var(--gwc-yellow);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+}
+.gwc-h2 {
+  font-family: var(--font-reports);
+  font-weight: 700;
+  font-size: var(--text-xl);
+  color: var(--gwc-teal);
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.gwc-h3 {
+  font-family: var(--font-reports);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  color: var(--gwc-gray-dark);
+  line-height: 1.25;
+}
+.gwc-subtitle {
+  font-family: var(--font-reports);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  color: var(--gwc-teal);
+  line-height: 1.25;
+}
+.gwc-body {
+  font-family: var(--font-reports);
+  font-weight: 400;
+  font-size: var(--text-base);
+  color: var(--gwc-gray-dark);
+  line-height: 1.5;
+}
+.gwc-emphasis {
+  font-family: var(--font-reports);
+  font-weight: 700;
+  color: var(--gwc-black);
+}
+.gwc-quote {
+  font-family: var(--font-reports);
+  font-style: italic;
+  color: var(--gwc-teal);
+}
+.gwc-link-report {
+  font-family: var(--font-reports);
+  font-weight: 400;
+  color: var(--gwc-dark-blue);
+  text-decoration: none;
+}
+.gwc-link-email {
+  color: var(--gwc-teal);
+  text-decoration: underline;
+}
+.gwc-caption {
+  font-family: var(--font-reports);
+  font-size: var(--text-sm);
+  color: var(--gwc-gray-mid);
+}
+.gwc-footnote {
+  font-family: var(--font-reports);
+  font-size: var(--text-xs);
+  color: var(--gwc-gray-mid);
+}
+
+/* Website */
+.gwc-web-title {
+  font-family: var(--font-website);
+  font-weight: 700;
+  font-size: var(--text-web-3xl);
+  color: var(--color-text-inverse);
+  text-transform: uppercase;
+}
+.gwc-web-h2 {
+  font-family: var(--font-website);
+  font-weight: 700;
+  font-size: var(--text-web-xl);
+  color: var(--gwc-teal);
+  text-transform: uppercase;
+}
+.gwc-web-body {
+  font-family: var(--font-website);
+  font-weight: 400;
+  font-size: var(--text-web-base);
+  color: var(--gwc-gray-dark);
+  line-height: 1.6;
+}
+.gwc-web-link {
+  font-family: var(--font-website);
+  color: var(--gwc-dark-blue);
+  text-decoration: none;
+}

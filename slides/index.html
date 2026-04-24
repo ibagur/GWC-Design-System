@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GWC Slide Templates</title>
+<style>
+@font-face { font-family: 'Arial Narrow'; src: url('../fonts/Arial Narrow.ttf'); font-weight: 400; }
+@font-face { font-family: 'Arial Narrow'; src: url('../fonts/Arial Narrow Bold.ttf'); font-weight: 700; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Shared slide base ──────────────────────────────── */
+section {
+  font-family: 'Arial Narrow', Arial, sans-serif;
+  background: #fff;
+  color: #333;
+  overflow: hidden;
+}
+
+/* ── Typography helpers ─────────────────────────────── */
+.kicker {
+  font-size: 18px; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: #FFB340;
+}
+.display {
+  font-size: 64px; font-weight: 700; line-height: 1.08;
+  text-transform: uppercase; color: #fff;
+}
+.display-teal { color: #009999; }
+.h1 { font-size: 48px; font-weight: 700; text-transform: uppercase; line-height: 1.1; }
+.h2 { font-size: 32px; font-weight: 700; text-transform: uppercase; color: #009999; }
+.h3 { font-size: 24px; font-weight: 700; color: #333; }
+.body { font-size: 22px; line-height: 1.55; color: #444; }
+.body-sm { font-size: 18px; line-height: 1.5; color: #555; }
+.label { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #888; }
+.yellow { color: #FFB340; }
+.teal { color: #009999; }
+.white { color: #fff; }
+
+/* ── Layout helpers ─────────────────────────────────── */
+.pad { padding: 80px 100px; }
+.pad-sm { padding: 60px 80px; }
+.flex-col { display: flex; flex-direction: column; }
+.flex-row { display: flex; flex-direction: row; }
+.gap-sm { gap: 16px; }
+.gap-md { gap: 32px; }
+.gap-lg { gap: 48px; }
+.justify-end { justify-content: flex-end; }
+.align-center { align-items: center; }
+.flex-1 { flex: 1; }
+
+/* ── Logo bar ───────────────────────────────────────── */
+.logo-bar {
+  position: absolute; top: 36px; left: 80px;
+  display: flex; align-items: center; gap: 16px;
+}
+.logo-bar img { height: 44px; filter: brightness(0) invert(1); }
+
+/* ── Accent lines ───────────────────────────────────── */
+.accent-line { height: 4px; background: #FFB340; width: 80px; }
+.accent-line-teal { height: 4px; background: #009999; width: 80px; }
+
+/* ── Bullet list ────────────────────────────────────── */
+.bullets { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.bullets li { display: flex; gap: 16px; align-items: flex-start; font-size: 22px; line-height: 1.4; color: #444; }
+.bullets li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #009999; flex-shrink: 0; margin-top: 10px; }
+
+/* ── Stat block ─────────────────────────────────────── */
+.stat-block { display: flex; flex-direction: column; }
+.stat-num { font-size: 72px; font-weight: 700; line-height: 1; color: #FFB340; }
+.stat-label { font-size: 18px; color: rgba(255,255,255,.75); text-transform: uppercase; letter-spacing: .06em; margin-top: 6px; }
+.stat-label-dark { font-size: 16px; color: #888; text-transform: uppercase; letter-spacing: .06em; margin-top: 4px; }
+
+/* ── Section divider bar ────────────────────────────── */
+.section-bar {
+  height: 6px; width: 100%;
+  background: linear-gradient(to right, #009999 60%, #FFB340 100%);
+}
+
+/* ── Thank you wave ─────────────────────────────────── */
+.wave { position: absolute; bottom: 0; left: 0; width: 100%; }
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <!-- ── Slide 1: Title ──────────────────────────────── -->
+  <section data-label="Title" style="background:#024E6C; position:relative;">
+    <!-- Teal block right half -->
+    <div style="position:absolute;right:0;top:0;width:580px;height:100%;background:#009999;"></div>
+    <!-- Decorative circles -->
+    <div style="position:absolute;right:240px;top:50%;transform:translateY(-50%);width:360px;height:460px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:rgba(255,255,255,.08);"></div>
+    <div style="position:absolute;right:310px;top:50%;transform:translateY(-58%);width:220px;height:280px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:rgba(255,255,255,.07);"></div>
+
+    <div class="logo-bar"><img src="../assets/GWC_logo_blue.png" alt="WASH Cluster"></div>
+
+    <div class="pad flex-col" style="height:100%;justify-content:center;max-width:1100px;">
+      <div class="kicker" style="margin-bottom:20px">Global WASH Cluster · 2024</div>
+      <div class="display" style="margin-bottom:24px">WASH RESPONSE<br>IN EMERGENCIES</div>
+      <div class="accent-line" style="margin-bottom:24px"></div>
+      <div class="body white" style="max-width:580px;opacity:.85;">
+        Global coordination update — Annual Meeting 2024
+      </div>
+      <div style="margin-top:48px;font-size:18px;color:rgba(255,255,255,.5);">Presented by the Cluster Advocacy and Support Team (CAST)</div>
+    </div>
+    <div style="position:absolute;bottom:36px;right:640px;font-size:14px;color:rgba(255,255,255,.35);letter-spacing:.04em;text-transform:uppercase;">December 2024</div>
+  </section>
+
+  <!-- ── Slide 2: Section Divider ────────────────────── -->
+  <section data-label="Section Divider" style="background:#009999;position:relative;">
+    <div class="section-bar" style="position:absolute;top:0;left:0;"></div>
+    <div style="position:absolute;right:0;top:0;width:400px;height:100%;background:rgba(0,0,0,.12);"></div>
+    <div style="position:absolute;right:60px;bottom:60px;">
+      <img src="../assets/GWC_logo_blue.png" alt="" style="height:56px;filter:brightness(0) invert(1);opacity:.3;">
+    </div>
+    <div class="pad flex-col" style="height:100%;justify-content:center;">
+      <div class="label white" style="opacity:.7;margin-bottom:16px;letter-spacing:.14em;">Section 01</div>
+      <div style="font-size:72px;font-weight:700;text-transform:uppercase;color:#fff;line-height:1.05;max-width:900px;">
+        Context &amp; Background
+      </div>
+      <div class="accent-line" style="margin-top:28px;width:120px;"></div>
+    </div>
+  </section>
+
+  <!-- ── Slide 3: Bullets + Image ────────────────────── -->
+  <section data-label="Bullets + Visual" style="background:#fff;position:relative;">
+    <div class="section-bar"></div>
+    <div class="logo-bar" style="top:28px;">
+      <img src="../assets/GWC_logo_blue.png" alt="WASH Cluster" style="height:36px;filter:none;">
+    </div>
+    <div class="flex-row" style="height:100%;padding-top:16px;">
+      <!-- Text column -->
+      <div class="pad-sm flex-col justify-end" style="flex:1.2;padding-top:100px;">
+        <div class="h2" style="margin-bottom:8px;">Key Highlights</div>
+        <div class="accent-line-teal" style="margin-bottom:28px;"></div>
+        <ul class="bullets">
+          <li>Over 30 active National Coordination Platforms in 2024</li>
+          <li>14.2 million people reached with WASH assistance</li>
+          <li>New yellow accent colour introduced for emphasis in publications</li>
+          <li>Field Support Teams deployed to eight priority countries</li>
+          <li>Revised GWC Style Guide published December 2024</li>
+        </ul>
+      </div>
+      <!-- Image placeholder column -->
+      <div style="flex:.9;background:#E0ECEC;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;">
+        <div style="width:100px;height:100px;border-radius:50%;background:#ccebeb;display:flex;align-items:center;justify-content:center;">
+          <div style="width:40px;height:52px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:#009999;"></div>
+        </div>
+        <div style="font-size:14px;color:#009999;font-weight:700;text-transform:uppercase;letter-spacing:.06em;">Photo placeholder</div>
+        <div style="font-size:12px;color:#aaa;">©UNICEF/UNI######/Photographer</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Slide 4: Data / Stats ────────────────────────── -->
+  <section data-label="Data Stats" style="background:#383F48;position:relative;">
+    <div class="section-bar"></div>
+    <div class="logo-bar"><img src="../assets/GWC_logo_blue.png" alt="" style="height:36px;filter:brightness(0) invert(1);"></div>
+    <div class="pad flex-col" style="height:100%;padding-top:120px;">
+      <div class="kicker" style="margin-bottom:8px;">2024 Response at a Glance</div>
+      <div class="h1 white" style="margin-bottom:36px;">Key Figures</div>
+      <div class="flex-row gap-lg" style="flex:1;align-items:flex-start;flex-wrap:wrap;">
+        <div class="stat-block">
+          <div class="stat-num">30+</div>
+          <div class="stat-label">Active NCPs</div>
+        </div>
+        <div style="width:1px;background:rgba(255,255,255,.12);align-self:stretch;"></div>
+        <div class="stat-block">
+          <div class="stat-num">14.2M</div>
+          <div class="stat-label">People reached</div>
+        </div>
+        <div style="width:1px;background:rgba(255,255,255,.12);align-self:stretch;"></div>
+        <div class="stat-block">
+          <div class="stat-num">8</div>
+          <div class="stat-label">FST Deployments</div>
+        </div>
+        <div style="width:1px;background:rgba(255,255,255,.12);align-self:stretch;"></div>
+        <div class="stat-block">
+          <div class="stat-num">72%</div>
+          <div class="stat-label">HRP Target met</div>
+        </div>
+        <div style="width:1px;background:rgba(255,255,255,.12);align-self:stretch;"></div>
+        <div class="stat-block">
+          <div class="stat-num">180+</div>
+          <div class="stat-label">Partner orgs</div>
+        </div>
+      </div>
+      <div style="font-size:14px;color:rgba(255,255,255,.3);margin-top:16px;">Source: GWC Annual Report 2024</div>
+    </div>
+  </section>
+
+  <!-- ── Slide 5: WASH Themes ─────────────────────────── -->
+  <section data-label="WASH Themes" style="background:#F5F9F9;position:relative;">
+    <div class="section-bar"></div>
+    <div class="logo-bar" style="top:28px;">
+      <img src="../assets/GWC_logo_blue.png" alt="WASH Cluster" style="height:36px;filter:none;">
+    </div>
+    <div class="pad flex-col" style="height:100%;padding-top:112px;">
+      <div class="h2" style="margin-bottom:8px;">WASH Sub-sectors</div>
+      <div class="accent-line-teal" style="margin-bottom:36px;"></div>
+      <div class="flex-row gap-md" style="flex:1;">
+        <!-- Water -->
+        <div style="flex:1;background:#fff;padding:36px;border-top:5px solid #28A1D2;display:flex;flex-direction:column;gap:16px;">
+          <div style="font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#28A1D2;">Water</div>
+          <div style="font-size:40px;font-weight:700;color:#28A1D2;line-height:1;">4.8M</div>
+          <div style="font-size:16px;color:#666;line-height:1.5;">People with improved access to safe drinking water in 2024</div>
+          <div style="margin-top:auto;height:6px;background:linear-gradient(to right,#CCE9F5,#28A1D2);"></div>
+        </div>
+        <!-- Sanitation -->
+        <div style="flex:1;background:#fff;padding:36px;border-top:5px solid #532F87;display:flex;flex-direction:column;gap:16px;">
+          <div style="font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#532F87;">Sanitation</div>
+          <div style="font-size:40px;font-weight:700;color:#532F87;line-height:1;">5.9M</div>
+          <div style="font-size:16px;color:#666;line-height:1.5;">People with access to basic or improved sanitation facilities</div>
+          <div style="margin-top:auto;height:6px;background:linear-gradient(to right,#DDD4EE,#532F87);"></div>
+        </div>
+        <!-- Hygiene -->
+        <div style="flex:1;background:#fff;padding:36px;border-top:5px solid #008D48;display:flex;flex-direction:column;gap:16px;">
+          <div style="font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#008D48;">Hygiene</div>
+          <div style="font-size:40px;font-weight:700;color:#008D48;line-height:1;">3.5M</div>
+          <div style="font-size:16px;color:#666;line-height:1.5;">People reached with hygiene promotion and NFI distribution</div>
+          <div style="margin-top:auto;height:6px;background:linear-gradient(to right,#CCE4D5,#008D48);"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Slide 6: Big Quote ───────────────────────────── -->
+  <section data-label="Big Quote" style="background:#fff;position:relative;">
+    <div class="section-bar"></div>
+    <div style="position:absolute;top:0;right:0;bottom:0;width:420px;background:#009999;display:flex;flex-direction:column;justify-content:flex-end;padding:48px;">
+      <img src="../assets/GWC_logo_blue.png" alt="" style="height:48px;filter:brightness(0) invert(1);opacity:.4;">
+    </div>
+    <div class="pad flex-col" style="height:100%;justify-content:center;max-width:1320px;">
+      <div style="font-size:100px;font-weight:700;color:#ccebeb;line-height:.8;margin-bottom:8px;">"</div>
+      <div style="font-size:38px;font-style:italic;color:#009999;line-height:1.35;max-width:1020px;">
+        Effective WASH coordination in emergencies saves lives and preserves dignity for millions of the world's most vulnerable people.
+      </div>
+      <div class="accent-line" style="margin-top:32px;margin-bottom:20px;"></div>
+      <div style="font-size:18px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.05em;">GWC Strategic Plan 2024–2027</div>
+    </div>
+  </section>
+
+  <!-- ── Slide 7: Thank You ───────────────────────────── -->
+  <section data-label="Thank You" style="background:#024E6C;position:relative;">
+    <div style="position:absolute;bottom:0;right:0;width:520px;height:520px;border-radius:50% 0 0 0;background:#009999;opacity:.4;"></div>
+    <div style="position:absolute;bottom:0;right:0;width:300px;height:300px;border-radius:50% 0 0 0;background:#FFB340;opacity:.25;"></div>
+    <div class="pad flex-col" style="height:100%;justify-content:center;">
+      <div class="kicker" style="margin-bottom:16px;">Global WASH Cluster</div>
+      <div class="display" style="margin-bottom:20px;">THANK YOU</div>
+      <div class="accent-line" style="margin-bottom:28px;"></div>
+      <div style="font-size:20px;color:rgba(255,255,255,.75);margin-bottom:8px;">For more information:</div>
+      <div style="font-size:22px;color:#FFB340;font-weight:700;">www.washcluster.net</div>
+      <div style="font-size:18px;color:rgba(255,255,255,.55);margin-top:6px;">globalwashcluster@unicef.org</div>
+    </div>
+    <div style="position:absolute;bottom:40px;right:580px;">
+      <img src="../assets/GWC_logo_blue.png" alt="" style="height:44px;filter:brightness(0) invert(1);">
+    </div>
+  </section>
+
+</deck-stage>
+<script src="deck-stage.js"></script>
+</body>
+</html>

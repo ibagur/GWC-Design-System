@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 20px 24px; background: #f5f5f5; font-family: 'Arial Narrow', Arial, sans-serif; display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
+  .item { text-align: center; }
+  .logo-bg-white { background: #fff; padding: 20px 28px; }
+  .logo-bg-teal { background: #009999; padding: 20px 28px; }
+  .logo-bg-dark { background: #383F48; padding: 20px 28px; }
+  img { display: block; height: 48px; width: auto; }
+  .label { font-size: 10px; color: #888; margin-top: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+  .clearspace { outline: 2px dashed #009999; outline-offset: 12px; }
+  .note { font-size: 11px; color: #666; margin-top: 12px; max-width: 200px; line-height: 1.5; }
+</style>
+</head><body>
+<div class="item">
+  <div class="logo-bg-white"><img src="../assets/GWC_logo_blue.png" class="clearspace" alt="GWC Logo blue"></div>
+  <div class="label">On white</div>
+</div>
+<div class="item">
+  <div class="logo-bg-teal"><img src="../assets/GWC_logo_blue.png" style="filter:brightness(0) invert(1)" alt="GWC Logo white"></div>
+  <div class="label">On teal (white variant)</div>
+</div>
+<div class="item">
+  <div class="logo-bg-dark"><img src="../assets/GWC_logo_blue.png" style="filter:brightness(0) invert(1)" alt="GWC Logo white on dark"></div>
+  <div class="label">On dark</div>
+</div>
+<div class="note">Dashed outline = minimum clear space (approx. logo height × 0.25). Never crop, rotate, recolour, or stretch the logo.</div>
+</body></html>
